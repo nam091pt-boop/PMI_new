@@ -1,7 +1,7 @@
 {
-  "name": "PrepPM - PMP / PfMP / PgMP Exam Prep",
+  "name": "PrepPM - PMP / PfMP / PgMP / PMI-PMOCP Exam Prep",
   "short_name": "PrepPM",
-  "description": "Exam practice, mock exams and a 30-day study roadmap for PMP, PfMP and PgMP.",
+  "description": "Exam practice, mock exams and a 30-day study roadmap for PMP, PfMP, PgMP and PMI-PMOCP.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
