@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PMP / PfMP Exam Prep</title>
+<title>PMP / PfMP / PgMP Exam Prep</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f5c6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PrepPM">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root{
     --ink:#1a2235; --paper:#f6f4ef; --card:#ffffff; --line:#e3ddd0;
@@ -334,6 +340,14 @@
 .tt-ref-col-lbl{font-size:10px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .tt-ref-chip{background:#eef0f4;border-radius:4px;padding:2px 6px;margin-bottom:3px;font-size:11px;display:block}
 /* ===== END T&T CSS ===== */
+  .road-row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+  .road-row:first-child{border-top:0}
+  .road-row.today{background:#eef6f8;border-radius:8px;padding-inline:8px;margin-inline:-8px}
+  .road-row.done .rt{text-decoration:line-through;color:var(--muted)}
+  .road-row input{width:20px;height:20px;margin-top:2px}
+  .road-row .rt{font-weight:600}.road-row .rd{font-size:13px;color:var(--muted);margin-top:2px}
+  .road-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px}
+  .road-tag.s{background:#dff3e6;color:#127a4b}.road-tag.g{background:#e6ebfb;color:#2747c9}.road-tag.i{background:#fbf0d9;color:#9a6200}.road-tag.w{background:#fbe7e5;color:#b4322a}.road-tag.n{background:#eceef2;color:#5b6578}
 </style>
 </head>
 <body>
@@ -950,7 +964,7 @@ const SEED = {
     {dom:'Risk', src:'LML02', q:'Which of the following information can be provided by the portfolio risk exposure charts?', opts:['Probability of achieving portfolio objectives','Outcome probability analysis of the portfolio','The estimated probability of achieving specific portfolio objectives','All of the above'], ans:3, ex:'Options (a), (b), and (c) contain information that can be provided by the portfolio risk exposure charts, so, the right answer is (d). Question Reference in "The Standard for Portfolio Management – Third Edition": 8.1.2.3 Quantitative and Qualitative Analysis, page 127.'},
     {dom:'Strategic', src:'LML02', q:'Jim is a newly appointed portfolio manager, and he wonders about the relation between the Portfolio Roadmap and the strategic objectives. What should you tell him?', opts:['The Portfolio Roadmap shows alignment from the components to the strategic objectives or it may highlight the gaps to be analyzed between the components and the strategic objectives','The Portfolio Roadmap shows alignment from the components to the strategic objectives','The Portfolio Roadmap shows the gaps between the components and the strategic objectives','None of the above'], ans:0, ex:'Options (b) and (c) are partially correct answers relative to option (a). Therefore, the right complete answer is option (a). Question Reference in "The Standard for Portfolio Management – Third Edition": 4.3 Define Portfolio Roadmap, page 49.'},
     {dom:'Performance', src:'LML02', q:'Which of the following describes the benefits of using Scenario Analysis in the Manage Supply and Demand process?', opts:['Scenario Analysis may be used to determine what would happen if equipment funding was increased or decreased','Scenario Analysis may be used to determine what would happen if constrained resources were not available as scheduled','Scenario Analysis may be used to determine what would happen if human or financial was increased or decreased','All of the above'], ans:3, ex:'Options (a), (b), and (c) are describing the benefits of using Scenario Analysis. Therefore, the right answer is (d). Question Reference in "The Standard for Portfolio Management – Third Edition": 6.2.2.1 Scenario Analysis, page 95.'},
-    {dom:'Performance', src:'LML02', q:'Allan is a new portfolio manager who heard about the portfolio balancing, but never practices it. What is the best advice to him?', opts:['Portfolio balance is seldom required as the recent organizations are planning their strategic objective in the right way from first time','Portfolio balance is executed with respect to the financial goals of the organization, such as Revenue, Gross Profit and Contribution','Portfolio balance is executed with respect to the diverse goals of the organization, such as financial, organizational development and operational performance goals','None of the above'], ans:2, ex:''},
+    {dom:'Performance', src:'LML02', q:'Allan is a new portfolio manager who heard about the portfolio balancing, but never practices it. What is the best advice to him?', opts:['Portfolio balance is seldom required as the recent organizations are planning their strategic objective in the right way from first time','Portfolio balance is executed with respect to the financial goals of the organization, such as Revenue, Gross Profit and Contribution','Portfolio balance is executed with respect to the diverse goals of the organization, such as financial, organizational development and operational performance goals','None of the above'], ans:2, exex:'Portfolio balancing is done against the organization\'s diverse goals, such as financial, organizational development and operational performance goals, so option (c) is correct. Option (a) is wrong because balancing is a regular, deliberate activity. Option (b) is too narrow because it considers financial goals only.'},
     {dom:'Comms', src:'LML02', q:'In developing a Portfolio Roadmap, the tools and techniques to use are:', opts:['Interdependency analysis, Elicitation techniques and Prioritization analysis','Interdependency analysis, Scenario analysis and Prioritization analysis','Interdependency analysis, Cost-benefit analysis and Prioritization analysis','Interdependency analysis, Prioritization analysis and Portfolio Communication Plan'], ans:2, ex:'Option (a) is wrong as the Elicitation Techniques are not part of the tools and techniques for the Develop Portfolio Roadmap process. Option (b) is wrong as the Scenario Analysis is not one of the tools and techniques for the Develop Portfolio Roadmap process. Option (d) is wrong as the Portfolio Communication Plan is not one of the tools and techniques. Question Reference in "The Standard for Portfolio Management – Third Edition": 4.3 Define Portfolio Roadmap, page 49.'},
     {dom:'Strategic', src:'LML02', q:'Varghese has executed the Gap Analysis while managing the strategic change in his portfolio, and he is looking for more tools to use. How can you help him?', opts:['I will advise him that Gap Analysis is enough to use in this case','I will guide him to use Stakeholder analysis, Readiness assessment and Portfolio roadmap','I will guide him to use Stakeholder analysis, Readiness assessment and Capability and capacity analysis','I will guide him to use Stakeholder analysis and Readiness assessment'], ans:3, ex:'Option (a) is wrong as there are some other tools to be used other than Gap Analysis, review option (d). Option (b) is wrong as the Portfolio Roadmap is not one of the process tools and techniques; it is a process input/output. Option (c) is wrong as Capability and Capacity Analysis is not part of the tools and techniques of this process. Question Reference in "The Standard for Portfolio Management – Third Edition": 4.4 Manage Strategic Change, page 53.'},
     {dom:'Governance', src:'LML02', q:'The Portfolio Charter is created to authorize the portfolio manager to assign portfolio resources to the portfolio components and:', opts:['To execute the portfolio management processes','To create the Portfolio Management Plan','To create the Portfolio Roadmap','Option (B) and (C)'], ans:0, ex:'Option (b) is wrong as the Charter is not intended to create the Portfolio Management Plan. Option (c) is wrong as the Charter is not intended to create the Portfolio Roadmap. Question Reference in "The Standard for Portfolio Management – Third Edition": 4.2 Develop Portfolio Charter, page 47.'},
@@ -1662,6 +1676,7 @@ const SEED = {
 
 /* ---------- State & storage ---------- */
 let exam = "PMP";
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
 let bank = loadBank();
 const STORE = "preppm_v1";
 let store = loadStore();
@@ -1672,6 +1687,85 @@ function loadBank(){
   return JSON.parse(JSON.stringify(SEED));
 }
 function saveBank(){ try{localStorage.setItem("preppm_bank_v2",JSON.stringify(bank))}catch(e){} }
+
+
+/* ---------- Study roadmap (adaptive) ---------- */
+function roadDomStats(ex){
+  const c=ensureCand(); const D=EXAMS[ex].domains; const acc={};
+  ((c&&c.attempts)||[]).filter(a=>a.exam===ex).forEach(a=>{ for(const k in (a.byDom||{})){ acc[k]=acc[k]||{c:0,t:0}; acc[k].c+=a.byDom[k].c; acc[k].t+=a.byDom[k].t; } });
+  return D.map(d=>{ const x=acc[d.key]||{c:0,t:0}; const p=x.t?Math.round(x.c/x.t*100):null;
+    let cls='n', label='Not enough data';
+    if(x.t>=5){ if(p>=80){cls='s';label='Strength';} else if(p>=70){cls='g';label='Solid';} else if(p>=55){cls='i';label='Improve';} else {cls='w';label='Weak';} }
+    return {d,p,t:x.t,cls,label}; });
+}
+function roadState(){ const c=ensureCand(); c.road=c.road||{}; const r=(c.road[exam]=c.road[exam]||{start:null,done:{}}); r.done=r.done||{}; r.cfg=r.cfg||{date:'',mins:60,target:75}; return r; }
+function roadLevel(st){
+  const as=st.filter(x=>x.t>=5); if(!as.length) return {name:'Unassessed',cls:'n',p:null,note:'No results yet. Start with the diagnostic so the plan can adapt to your level.'};
+  const wsum=as.reduce((a,x)=>a+x.d.w,0); const p=Math.round(as.reduce((a,x)=>a+x.p*x.d.w,0)/wsum);
+  if(p>=80) return {name:'Advanced',cls:'s',p,note:'Maintain accuracy, focus on timed mocks and rare weak spots.'};
+  if(p>=70) return {name:'Proficient',cls:'g',p,note:'Close the remaining gaps, then rehearse under timed conditions.'};
+  if(p>=55) return {name:'Developing',cls:'i',p,note:'Concentrate sessions on the weakest high-weight domains before mocks.'};
+  return {name:'Foundation',cls:'w',p,note:'Rebuild fundamentals domain by domain; delay full mocks until domains pass the gate.'};
+}
+function roadDays(cfg){ if(cfg.date){ const d=Math.ceil((new Date(cfg.date+'T00:00:00')-Date.now())/86400000); if(isFinite(d)) return Math.max(14,Math.min(90,d)); } return 30; }
+function roadQ(mins){ return mins<=30?10:mins<=60?20:mins<=90?30:40; }
+function roadAlloc(weights,total,min1){ // largest remainder, optional minimum 1 each
+  const sum=weights.reduce((a,b)=>a+b,0)||1; const raw=weights.map(w=>w/sum*total); let n=raw.map(x=>Math.floor(x));
+  if(min1&&total>=weights.length) n=n.map(x=>Math.max(1,x));
+  let diff=total-n.reduce((a,b)=>a+b,0);
+  const order=raw.map((x,i)=>({i,r:x-Math.floor(x)})).sort((a,b)=>b.r-a.r);
+  for(let k=0;diff>0;k=(k+1)%order.length){ n[order[k].i]++; diff--; }
+  for(let k=0;diff<0;k=(k+1)%n.length){ const j=n.map((x,i)=>({x,i})).sort((a,b)=>b.x-a.x)[0].i; if(n[j]>(min1?1:0)){ n[j]--; diff++; } else break; }
+  return n;
+}
+function roadGenPlan(ex,cfg,st){
+  const D=EXAMS[ex].domains; st=st||roadDomStats(ex); cfg=cfg||{date:'',mins:60,target:75};
+  const N=roadDays(cfg), q=roadQ(+cfg.mins||60), target=+cfg.target||75;
+  const pri=D.map((d,i)=>{ const x=st[i]; const p=(x.t>=5)?x.p:50; return d.w*(10+Math.max(0,target-p)); });
+  const P=Math.max(5,Math.round(N*0.2)); const W=Math.max(0,N-2-P);
+  const R=Math.floor(W/4), Dn=W-R;
+  const alloc=roadAlloc(pri,Dn,true);
+  const seq=[]; const rem=alloc.slice();
+  for(let k=0;k<Dn;k++){ let best=-1,bv=-1; rem.forEach((v,i)=>{ if(v>0){ const ratio=v/alloc[i]; if(ratio>bv||(ratio===bv&&pri[i]>pri[best])){bv=ratio;best=i;} } }); rem[best]--; seq.push(best); }
+  const plan=[]; const add=(phase,title,task,act,arg)=>plan.push({day:plan.length+1,phase,title,task,act,arg});
+  add('1 · Baseline','Diagnostic quick mock','Take a '+Math.min(q,20)+'-question quick mock across all domains without looking anything up. Review every explanation afterwards. This sets your level.','mockStart');
+  const seen={}; let sinceReview=0; const buildEnd=Math.round(W*0.4);
+  for(let k=0;k<W;k++){
+    const phase=k<buildEnd?'2 · Build':'3 · Close gaps';
+    if((k+1)%4===0 && R>0){ add(phase,'Review incorrect','Re-practice every question in Review incorrect. Write a note for each repeated mistake.','review'); continue; }
+    const i=seq.shift(); if(i==null){ add(phase,'Review incorrect','Re-practice questions in Review incorrect.','review'); continue; }
+    const d=D[i]; seen[i]=(seen[i]||0)+1; const weak=st[i].t>=5&&st[i].p<target;
+    add(phase,d.label+' · session '+seen[i]+(weak?' (priority)':''),'Practice '+q+' questions in '+d.label+'. Gate: '+target+'% or repeat the session. Flag anything unsure and read every explanation.','practice',d.key);
+    if(k===Math.round(W/2)) { /* mid-point marker handled below */ }
+  }
+  // mid-point check inserted after the build phase
+  const mid=Math.min(plan.length,1+buildEnd+Math.floor(buildEnd/4));
+  plan.splice(mid,0,{day:0,phase:plan[Math.max(0,mid-1)].phase,title:'Mid-point check',task:'Take a '+Math.min(q+10,30)+'-question mock. Re-check domains against your target; re-plan the remaining days if your results changed.',act:'mockStart'});
+  const worst=D.map((d,i)=>({d,p:(st[i].t>=5?st[i].p:50)})).sort((a,b)=>a.p-b.p)[0].d;
+  const polish={
+    lab:()=>ex==='PgMP'?['Flagged questions','Review every flagged question and your saved notes.','flagged']:['Practice Lab drills','Complete one Calculation set and one Matching or Ordering set.','lab'],
+    mock1:()=>['Timed mock exam #1','Take the longest mock available under timed conditions, without pauses.','mockStart'],
+    review:()=>['Review incorrect and notes','Clear the Review incorrect list and re-read your notes.','review'],
+    weak:()=>['Weak spot: '+worst.label,'Practice '+q+' questions in '+worst.label+' and close remaining gaps.','practice',worst.key],
+    mock2:()=>['Timed mock exam #2','Second timed mock. Aim for the pass mark twice in a row.','mockStart'],
+    flagged:()=>['Flagged questions and notes','Review flagged questions and notes. No new material.','flagged'],
+    history:()=>['Test history review','Open Test history and look for repeated error patterns.','history'],
+    rest:()=>['Rest and light warm-up','Short 10-question warm-up only. Rest well before the exam.','mockStart']
+  };
+  let keys=['lab','mock1','review','weak','mock2','flagged','history','rest'];
+  for(const rm of ['history','lab','weak']){ if(keys.length>P) keys=keys.filter(k=>k!==rm); }
+  while(keys.length<P){ const at=keys.indexOf('mock2'); keys.splice(at,0,'weak','review'); if(keys.length>P) keys.splice(at,keys.length-P); }
+  keys.forEach(k=>{ const t=polish[k](); add('4 · Mock & polish',t[0],t[1],t[2],t[3]); });
+  plan.forEach((it,i)=>it.day=i+1);
+  return plan;
+}
+function roadSaveCfg(){ const r=roadState(); const g=id=>document.getElementById(id); if(g('rdDate')) r.cfg.date=g('rdDate').value||''; if(g('rdMins')) r.cfg.mins=+g('rdMins').value; if(g('rdTarget')) r.cfg.target=+g('rdTarget').value; }
+function roadStart(){ roadSaveCfg(); const r=roadState(); r.start=r.start||Date.now(); r.plan=roadGenPlan(exam,r.cfg); saveStore(); go('roadmap'); }
+function roadReplan(){ roadSaveCfg(); const r=roadState(); const today=r.start?Math.floor((Date.now()-r.start)/86400000)+1:1; const old=r.plan||[]; const fresh=roadGenPlan(exam,r.cfg);
+  r.plan=fresh.map((it,i)=> (old[i]&&(r.done[i+1]||i+1<today))?old[i]:it).map((it,i)=>Object.assign({},it,{day:i+1})); saveStore(); toast('Remaining days re-planned from your latest results.'); go('roadmap'); }
+function roadToggle(d){ const r=roadState(); if(r.done[d]) delete r.done[d]; else r.done[d]=Date.now(); saveStore(); go('roadmap'); }
+function roadReset(){ if(confirm('Reset the roadmap for '+exam+'? Your question statistics are kept.')){ const c=ensureCand(); c.road=c.road||{}; const cfg=(c.road[exam]||{}).cfg; c.road[exam]={start:null,done:{},cfg:cfg||{date:'',mins:60,target:75}}; saveStore(); go('roadmap'); } }
+function roadOpen(d){ const r=roadState(); const it=(r.plan||roadGenPlan(exam,r.cfg))[d-1]; if(!it) return; if(it.act==='practice'){ domCount=roadQ(+r.cfg.mins||60); go('practice',it.arg); } else go(it.act); }
 
 /* ---------- Candidate profiles ---------- */
 // store.candidates = { [cid]: {name, id, created, attempts:[], flags:{}, notes:{}} }
@@ -1765,6 +1859,7 @@ const ROUTES = {
         <button class="mode" onclick="go('mockStart')"><div class="ic">⏱️</div><div class="t">Mock exam</div><div class="d">${EXAMS[exam].mockCount} questions / ${EXAMS[exam].mockMin} min, with countdown timer.</div></button>
         ${exam==='PgMP'?'':`<button class="mode" onclick="go('lab')"><div class="ic">🧩</div><div class="t">Practice Lab</div><div class="d">Interactive drills: calculations, matching, and ordering by drag &amp; drop.</div></button>`}
         <button class="mode" onclick="go('review')"><div class="ic">🔁</div><div class="t">Review incorrect</div><div class="d">Re-practice the questions you previously got wrong. ${wrongCount()? wrongCount()+' waiting.':'None yet.'}</div></button>
+        <button class="mode" onclick="go('roadmap')"><div class="ic">🗺️</div><div class="t">Study roadmap</div><div class="d">30-day plan, strengths and weak spots by domain, daily progress tracking.</div></button>
         <button class="mode" onclick="go('analytics')"><div class="ic">📊</div><div class="t">Learning analytics</div><div class="d">Progress, domain mastery, trends and study recommendations.</div></button>
         <button class="mode" onclick="go('history')"><div class="ic">🕑</div><div class="t">Test history</div><div class="d">Review past attempts, re-answer questions, see progress charts. ${attemptCount()? attemptCount()+' saved.':'None yet.'}</div></button>
         <button class="mode" onclick="go('flagged')"><div class="ic">🔖</div><div class="t">Flagged questions</div><div class="d">Review flagged questions and your notes.</div></button>
@@ -1788,7 +1883,7 @@ const ROUTES = {
     const isPf = exam==='PfMP';
     const calcDesc = isPf
       ? `Portfolio math: weighted scoring, prioritization, component selection, ROI/NPV/BCR, balancing. ${B.calc.length} questions.`
-      : `Type the numeric answer. EVM, PERT, ROI, channels. ${B.calc.length} questions.`;
+      : `Choose the correct numeric answer. EVM, PERT, ROI, channels. ${B.calc.length} questions.`;
     const matchDesc = isPf
       ? `Match portfolio metrics, domains, and techniques. ${B.match.length} sets.`
       : `Drag each answer onto the right prompt. ${B.match.length} sets.`;
@@ -1973,6 +2068,68 @@ const ROUTES = {
       set = ecoWeightedSet(count);
     }
     runQuiz(set, {mode:'mock', dom:'ALL', timeSec, quick: label!=='full', setLabel:label});
+  },
+
+  roadmap(){
+    const c=ensureCand(); if(!c){ go('login'); return; }
+    const E=EXAMS[exam], r=roadState(), cfg=r.cfg, st=roadDomStats(exam), lv=roadLevel(st), target=+cfg.target||75;
+    const plan=r.plan||roadGenPlan(exam,cfg,st), N=plan.length;
+    const doneN=Object.keys(r.done).length;
+    const today=r.start?Math.min(N,Math.max(1,Math.floor((Date.now()-r.start)/86400000)+1)):0;
+    const behind=r.start?Math.max(0,today-doneN):0;
+    const daysLeft=cfg.date?Math.ceil((new Date(cfg.date+'T00:00:00')-Date.now())/86400000):null;
+    const cnt={}; plan.forEach(it=>{ if(it.act==='practice') cnt[it.arg]=(cnt[it.arg]||0)+1; });
+    const doms=st.map(x=>`<div class="bar"><span class="name">${x.d.label}</span><span class="track"><i style="width:${x.p==null?0:x.p}%;background:${x.cls==='s'||x.cls==='g'?'var(--good)':x.cls==='i'?'var(--accent)':x.cls==='w'?'var(--bad)':'var(--line)'}"></i></span><span class="pct">${x.p==null?'—':x.p+'%'}</span></div>`).join('');
+    const tags=st.map(x=>{ const gap=(x.t>=5)?Math.max(0,target-x.p):null; return `<div style="margin:6px 0"><span class="road-tag ${x.cls}">${x.label}</span><b>${x.d.label}</b> <span class="note">· ${x.t} answered · ${Math.round(x.d.w*100)}% of exam · gap to ${target}%: ${gap==null?'unknown':gap+' pts'} · ${cnt[x.d.key]||0} sessions planned</span></div>`; }).join('');
+    // next best action from live results
+    let nba;
+    if(!c.attempts.filter(a=>a.exam===exam).length) nba={t:'Take the diagnostic quick mock',d:'No results yet. This sets your level and shapes the rest of the plan.',a:()=>go('mockStart')};
+    else { const need=st.map((x,i)=>({x,i,s:E.domains[i].w*Math.max(0,target-(x.t>=5?x.p:50))})).sort((a,b)=>b.s-a.s)[0];
+      if(need.s>0) nba={t:'Practice '+need.x.d.label,d:(need.x.t>=5?'Currently '+need.x.p+'%, target '+target+'%.':'Not assessed yet; answer at least 5 questions.')+' Highest impact on your score.',a:()=>{ domCount=roadQ(+cfg.mins||60); go('practice',need.x.d.key); }};
+      else nba={t:'Take a timed mock exam',d:'All domains are at or above your '+target+'% target. Test it under exam conditions.',a:()=>go('mockStart')}; }
+    window._nba=nba.a;
+    const recos=[];
+    st.filter(x=>x.cls==='w'||x.cls==='i').sort((a,b)=>a.p-b.p).forEach(x=>recos.push(`Improve <b>${x.d.label}</b> (${x.p}%). Target ${target}% before the first timed mock.`));
+    const nd=st.filter(x=>x.cls==='n'); if(nd.length) recos.push(`Assess ${nd.map(x=>x.d.label).join(', ')}: answer at least 5 questions per domain to classify them.`);
+    st.filter(x=>x.cls==='s').forEach(x=>recos.push(`Keep <b>${x.d.label}</b> sharp with short review sessions (${x.p}%).`));
+    let lastPhase='', body='';
+    plan.forEach((it,i)=>{ if(it.phase!==lastPhase){ if(i) body+='</div>'; body+=`<div class="card stat" style="margin-bottom:16px"><div class="lbl" style="margin-bottom:6px">Phase ${esc(it.phase)}</div>`; lastPhase=it.phase; }
+      body+=`<div class="road-row ${r.done[it.day]?'done':''} ${it.day===today?'today':''}">
+        <input type="checkbox" ${r.done[it.day]?'checked':''} onchange="roadToggle(${it.day})" aria-label="Day ${it.day} done">
+        <div><div class="rt">Day ${it.day} · ${esc(it.title)}</div><div class="rd">${esc(it.task)}</div></div>
+        <button class="btn sm ghost" onclick="roadOpen(${it.day})">Open</button></div>`; });
+    body+='</div>';
+    const sel=(v,arr)=>arr.map(o=>`<option value="${o[0]}" ${+o[0]===+v?'selected':''}>${o[1]}</option>`).join('');
+    view().innerHTML=`
+      <button class="back" onclick="go('home')">← Home</button>
+      <h1>Study roadmap — ${E.name}</h1>
+      <p class="sub">${esc(c.name)} — a plan that adapts to your results on this device.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v">${today?('Day '+today):'—'}</div><div class="l">Today of ${N}</div></div>
+        <div class="kpi ${doneN>=N?'good':'warn'}"><div class="v">${doneN}/${N}</div><div class="l">Days completed</div></div>
+        <div class="kpi ${behind>2?'bad':behind>0?'warn':'good'}"><div class="v">${r.start?behind:'—'}</div><div class="l">Days behind</div></div>
+        <div class="kpi"><div class="v">${daysLeft==null?'—':daysLeft}</div><div class="l">Days to exam</div></div>
+      </div>
+      <div class="card stat" style="margin-bottom:16px"><div class="lbl" style="margin-bottom:10px">Your plan settings</div>
+        <div class="row" style="gap:12px;flex-wrap:wrap">
+          <label class="note">Exam date<br><input type="date" id="rdDate" value="${esc(cfg.date||'')}" style="padding:8px;border:1px solid var(--line);border-radius:8px"></label>
+          <label class="note">Study time per day<br><select id="rdMins" style="padding:8px;border:1px solid var(--line);border-radius:8px">${sel(cfg.mins,[[30,'30 min · 10 q'],[60,'60 min · 20 q'],[90,'90 min · 30 q'],[120,'120 min · 40 q']])}</select></label>
+          <label class="note">Target per domain<br><select id="rdTarget" style="padding:8px;border:1px solid var(--line);border-radius:8px">${sel(target,[[70,'70% (pass mark)'],[75,'75%'],[80,'80%'],[85,'85%']])}</select></label>
+        </div>
+        <div class="row" style="gap:10px;margin-top:12px">
+          ${r.start?`<button class="btn sm" onclick="roadReplan()">Re-plan remaining days</button>`:`<button class="btn" onclick="roadStart()">Start ${roadDays(cfg)}-day plan</button>`}
+        </div>
+        <p class="note" style="margin-bottom:0">Plan length follows your exam date (14–90 days, 30 if blank). Sessions are weighted by exam share and your gap to the target.</p></div>
+      <div class="card stat" style="margin-bottom:16px"><div class="lbl" style="margin-bottom:6px">Your level</div>
+        <div><span class="road-tag ${lv.cls}">${lv.name}</span><b>${lv.p==null?'':lv.p+'% weighted accuracy'}</b></div><p class="note" style="margin:8px 0 0">${lv.note}</p></div>
+      <div class="card stat" style="margin-bottom:16px"><div class="lbl" style="margin-bottom:6px">Next best action</div>
+        <div style="font-weight:600">${esc(nba.t)}</div><p class="note" style="margin:4px 0 10px">${esc(nba.d)}</p><button class="btn sm" onclick="window._nba()">Start</button></div>
+      <div class="card stat" style="margin-bottom:16px"><div class="lbl" style="margin-bottom:10px">Domain assessment</div>${doms}<div style="margin-top:12px">${tags}</div>
+        <p class="note" style="margin-bottom:0">Strength ≥ 80% · Solid 70–79% · Improve 55–69% · Weak &lt; 55%. A domain needs at least 5 answered questions to be classified.</p></div>
+      <div class="card stat" style="margin-bottom:16px"><div class="lbl" style="margin-bottom:10px">Where to improve</div>${recos.length?recos.map(x=>`<div class="reco">🎯 ${x}</div>`).join(''):'<span class="note">No recommendations yet.</span>'}</div>
+      ${r.start?'':'<p class="note">Preview of your plan. Press Start to begin tracking.</p>'}
+      ${body}
+      <div class="row" style="gap:10px;margin-top:6px"><button class="btn ghost sm" onclick="roadReset()">Reset roadmap</button><button class="btn ghost sm" onclick="exportProgress()">⬇ Export my progress</button></div>`;
   },
 
   analytics(){
@@ -2778,7 +2935,7 @@ function exportProgress(){
   const c=cand(); if(!c){ toast('No candidate logged in.'); return; }
   const data={ app:'preppm', version:2, exported:Date.now(),
     candidate:{ name:c.name, id:c.id, created:c.created,
-      attempts:c.attempts||[], flags:c.flags||{}, notes:c.notes||{}, wrong:c.wrong||{} } };
+      attempts:c.attempts||[], flags:c.flags||{}, notes:c.notes||{}, wrong:c.wrong||{}, road:c.road||{} } };
   try{
     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
@@ -2803,7 +2960,7 @@ function importProgress(input){
       const proceed = !exists || confirm('A candidate "'+cc.name+'" already exists. Overwrite their data with the imported file?');
       if(!proceed){ input.value=''; return; }
       store.candidates[cid]={ name:cc.name, id:cc.id||'PMI-0000', created:cc.created||Date.now(),
-        attempts:Array.isArray(cc.attempts)?cc.attempts:[], flags:cc.flags||{}, notes:cc.notes||{}, wrong:cc.wrong||{} };
+        attempts:Array.isArray(cc.attempts)?cc.attempts:[], flags:cc.flags||{}, notes:cc.notes||{}, wrong:cc.wrong||{}, road:cc.road||{} };
       store.activeCid=cid; saveStore(); refreshHeader();
       toast('Progress imported for '+cc.name+'.'); go('analytics');
     }catch(e){ toast('Import failed: '+e.message); }
@@ -3016,11 +3173,11 @@ const LABBANK_ALL = {
       table:{ head:["Criterion","Weight","Component B score"], rows:[["Strategic alignment","0.40","9"],["Business value","0.35","7"],["Risk mitigation","0.25","5"]] },
       hint:"Σ (weight × score)", answer:7.3, tol:0.05, unit:"",
       ex:"= 0.40×9 + 0.35×7 + 0.25×5 = 3.6 + 2.45 + 1.25 = 7.30." },
-    { dom:"Selection", q:"Four components compete for funding. Using the weighted scores below, which single component should be selected first? Enter its number (1–4).",
+    { dom:"Selection", q:"Four components compete for funding. Using the weighted scores below, which single component should be selected first? Choose its number (1–4).",
       table:{ head:["#","Component","Weighted score"], rows:[["1","CRM upgrade","6.8"],["2","Data platform","8.1"],["3","Mobile app","7.4"],["4","Compliance","5.9"]] },
       hint:"Select the highest weighted score first", answer:2, tol:0, unit:"",
       ex:"Component 2 (Data platform) has the highest weighted score 8.1, so it is prioritized first." },
-    { dom:"Selection", q:"Given the benefit-to-cost data below, which component has the BEST cost efficiency? Enter its number.",
+    { dom:"Selection", q:"Given the benefit-to-cost data below, which component has the BEST cost efficiency? Choose its number.",
       table:{ head:["#","Benefit ($k)","Cost ($k)"], rows:[["1","900","300"],["2","800","200"],["3","1,200","600"],["4","500","250"]] },
       hint:"Efficiency = Benefit / Cost; higher is better", answer:2, tol:0, unit:"",
       ex:"Ratios: 1) 3.0, 2) 4.0, 3) 2.0, 4) 2.0. Component 2 has the highest benefit-cost ratio (4.0)." },
@@ -3033,7 +3190,7 @@ const LABBANK_ALL = {
     { dom:"Performance", q:"An investment of 100,000 today returns 121,000 in two years. At a 10% annual discount rate, what is the Net Present Value (NPV)? Round to nearest dollar.",
       hint:"PV = FV / (1 + r)^n; NPV = PV − initial investment", answer:0, tol:50, unit:"$",
       ex:"PV = 121,000 / (1.10)^2 = 121,000 / 1.21 = 100,000. NPV = 100,000 − 100,000 = 0 (breaks even at 10%)." },
-    { dom:"Performance", q:"Two components: X has NPV = 40,000, Y has NPV = 55,000. If the portfolio can fund only one, which maximizes value? Enter X=1 or Y=2.",
+    { dom:"Performance", q:"Two components: X has NPV = 40,000, Y has NPV = 55,000. If the portfolio can fund only one, which maximizes value? Choose X=1 or Y=2.",
       hint:"Choose the higher NPV", answer:2, tol:0, unit:"",
       ex:"Y's NPV (55,000) exceeds X's (40,000), so Y adds more value to the portfolio." },
     { dom:"Balancing", q:"A portfolio's target mix is 60% 'Run', 40% 'Grow'. Total budget is 5,000,000. How much should be allocated to 'Grow'?",
@@ -3048,7 +3205,7 @@ const LABBANK_ALL = {
       ex:"A(6)+B(5)+C(7) = 18 ≤ 20. Remaining = 2, which cannot fund D (needs 4). So 2 units remain." },
 
     /* ===== From uploaded file "Các câu tính toán" — PFMP1 (Câu 1–10) ===== */
-    { dom:"Prioritization", q:"[File Câu 1] Weighted scoring model. Criteria weights: Strategic 0.30, Financial 0.25, Risk 0.20, Resource 0.15, Urgency 0.10. Using the scores below, which component has the HIGHEST weighted score? Enter its number (A=1,B=2,C=3,D=4,E=5).",
+    { dom:"Prioritization", q:"[File Câu 1] Weighted scoring model. Criteria weights: Strategic 0.30, Financial 0.25, Risk 0.20, Resource 0.15, Urgency 0.10. Using the scores below, which component has the HIGHEST weighted score? Choose its number (A=1,B=2,C=3,D=4,E=5).",
       table:{ head:["Component","Strategic","Financial","Risk","Resource","Urgency"], rows:[["1 · A","8","6","7","5","9"],["2 · B","6","9","5","8","6"],["3 · C","9","7","8","6","7"],["4 · D","7","8","9","7","8"],["5 · E","5","9","6","9","5"]] },
       hint:"Weighted = Σ(score×weight) for each component; compare totals", answer:4, tol:0, unit:"",
       ex:"Totals: A=6.95, B=6.85, C=7.65, D=7.75, E=6.80. Component D (4) has the highest weighted score 7.75.",
@@ -3062,7 +3219,7 @@ const LABBANK_ALL = {
       hint:"NPV = Σ CF/(1+r)^t − initial investment", answer:85600, tol:2000, unit:"$",
       ex:"PV = 150k×.909 + 180k×.826 + 200k×.751 + 220k×.683 = 136.4+148.7+150.3+150.3 ≈ 585.6k. NPV = 585.6k − 500k ≈ 85,600.",
       solution:{ head:["Year","CF","×factor","PV"], rows:[["1","150,000","0.909","136,350"],["2","180,000","0.826","148,680"],["3","200,000","0.751","150,200"],["4","220,000","0.683","150,260"],["Σ PV","","","585,490"],["− Investment","","","500,000"],["NPV","","","≈ 85,600"]] } },
-    { dom:"Performance", q:"[File Câu 4] Two components: X needs 400,000 returning 520,000; Y needs 250,000 returning 340,000. Which has the higher ROI %? Enter X=1 or Y=2.",
+    { dom:"Performance", q:"[File Câu 4] Two components: X needs 400,000 returning 520,000; Y needs 250,000 returning 340,000. Which has the higher ROI %? Choose X=1 or Y=2.",
       table:{ head:["Component","Investment","Return"], rows:[["1 · X","400,000","520,000"],["2 · Y","250,000","340,000"]] },
       hint:"ROI = (Return − Investment)/Investment × 100", answer:2, tol:0, unit:"",
       ex:"X ROI = 120,000/400,000 = 30%. Y ROI = 90,000/250,000 = 36%. Y (2) is higher." },
@@ -3086,7 +3243,7 @@ const LABBANK_ALL = {
       table:{ head:["Year","Benefit realized"], rows:[["1","120,000"],["2","180,000"],["3","250,000"],["4","300,000"]] },
       hint:"Sum benefits for years 1 through 3", answer:550000, tol:1, unit:"$",
       ex:"120,000 + 180,000 + 250,000 = 550,000 by end of Year 3." },
-    { dom:"Prioritization", q:"[File Câu 10] Scoring uses priority = (Value × Strategic fit) / Cost. Which component has the highest priority index? Enter its number.",
+    { dom:"Prioritization", q:"[File Câu 10] Scoring uses priority = (Value × Strategic fit) / Cost. Which component has the highest priority index? Choose its number.",
       table:{ head:["#","Value","Strategic fit","Cost"], rows:[["1","8","9","4"],["2","6","8","3"],["3","9","7","6"],["4","7","6","2"]] },
       hint:"Compute (Value × fit)/Cost for each; higher is better", answer:4, tol:0, unit:"",
       ex:"Indices: 1) 72/4=18.0, 2) 48/3=16.0, 3) 63/6=10.5, 4) 42/2=21.0. Component 4 is highest (21.0).",
@@ -3101,7 +3258,7 @@ const LABBANK_ALL = {
       table:{ head:["State","Probability","Impact"], rows:[["Before response","40%","−500,000"],["After response","10%","−500,000"]] },
       hint:"EMV reduction = (P_before − P_after) × impact", answer:150000, tol:1000, unit:"$",
       ex:"Before EMV = 0.40×500,000 = 200,000. After = 0.10×500,000 = 50,000. Reduction = 150,000 (response cost 80,000 < 150,000, so it is worthwhile)." },
-    { dom:"Selection", q:"[File Câu 13] Rank by IRR and pick the best single component to fund first. Enter its number.",
+    { dom:"Selection", q:"[File Câu 13] Rank by IRR and pick the best single component to fund first. Choose its number.",
       table:{ head:["#","Component","IRR"], rows:[["1","Alpha","12%"],["2","Beta","18%"],["3","Gamma","15%"],["4","Delta","9%"]] },
       hint:"Higher IRR = more attractive return", answer:2, tol:0, unit:"",
       ex:"Beta (2) has the highest IRR at 18%, so it is funded first." },
